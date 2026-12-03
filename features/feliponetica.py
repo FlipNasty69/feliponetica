@@ -46,12 +46,30 @@ CMU_TO_FELIPONETICA_POLLITO = {
 }
 _g2p = None
 _PHONEME_PATTERN = re.compile(r"^[A-Z]+[0-2]?$")
-_WORD_PATTERN = re.compile(r"[^\W\d_]+", re.UNICODE)
+_WORD_PATTERN = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*", re.UNICODE)
 _VOWEL_PHONEMES = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "OW", "OY", "UH", "UW"}
 _VALID_ONSETS = {
     "B", "CH", "D", "DH", "F", "G", "HH", "JH", "K", "L", "M", "N", "P", "R", "S", "SH", "T", "TH", "V", "W", "Y", "Z",
     "BL", "BR", "CL", "CR", "DR", "DW", "FL", "FR", "GL", "GR", "KL", "KR", "PL", "PR", "SK", "SL", "SM", "SN", "SP", "ST", "SW", "THR", "TR", "TW", "SHR", "CHW",
     "SCR", "SHR", "SKR", "SPL", "SPR", "SQU", "STR",
+}
+_POLLITO_WORD_EXCEPTIONS = {
+    "excited": "ek-sai-ted",
+    "lunchbox": "lanch-baks",
+    "received": "rii-siivd",
+    "visual": "vi-(shz)u-ol",
+    "quiet": "kua-yet",
+    "calm": "kalm",
+    "veterinarians": "ve-tr-e-ne-rii-ens",
+    "enthusiastically": "in-tuu-zii-a-stik-li",
+    "pronounce": "prou-nauns",
+    "incomprehensible": "in-kam-pre-jen-sa-bol",
+    "worcestershire": "wor-ses-tr-shai-r",
+    "choirs": "kua-yors",
+    "squirrel": "sku-wrol",
+    "phenomena": "fa-na-me-ma",
+    "tomato": "tou-mei-tou",
+    "tomatoes": "tou-mei-touz",
 }
 
 def _converter():
@@ -85,10 +103,10 @@ def _syllable_starts(phonemes):
     return starts
 
 def _convert_word_to_feliponetica(word, phoneme_map, pollito_rules=False):
-    if pollito_rules and word.casefold() == "excited":
-        return "ek-sai-ted"
+    if pollito_rules and word.casefold() in _POLLITO_WORD_EXCEPTIONS:
+        return _POLLITO_WORD_EXCEPTIONS[word.casefold()]
 
-    phonemes = _converter()(word)
+    phonemes = _converter()(word.replace("’", "'"))
     syllable_starts = _syllable_starts(phonemes)
     if pollito_rules:
         for index in range(1, len(phonemes)):
@@ -111,10 +129,21 @@ def _convert_word_to_feliponetica(word, phoneme_map, pollito_rules=False):
             converted.append(" "); index += 1; continue
         if not _PHONEME_PATTERN.match(phone):
             converted.append(phone); index += 1; continue
+        raw_phone = phone
         phone = re.sub(r"\d", "", phone)
+        raw_next = phonemes[index + 1] if index + 1 < len(phonemes) else ""
         next_phone = re.sub(r"\d", "", phonemes[index + 1]) if index + 1 < len(phonemes) else ""
         after_next = re.sub(r"\d", "", phonemes[index + 2]) if index + 2 < len(phonemes) else ""
         after_after = re.sub(r"\d", "", phonemes[index + 3]) if index + 3 < len(phonemes) else ""
+        if pollito_rules and index == 0 and phone == "T" and raw_next == "AH0":
+            converted.append("tu"); index += 2; continue
+        if raw_phone == "AH0":
+            ending = tuple(
+                re.sub(r"\d", "", following_phone)
+                for following_phone in phonemes[index + 1:]
+            )
+            if ending in {("N",), ("N", "T"), ("N", "T", "S"), ("N", "D")}:
+                converted.append("e"); index += 1; continue
         if (
             pollito_rules
             and phone in {"T", "D"}
@@ -126,18 +155,29 @@ def _convert_word_to_feliponetica(word, phoneme_map, pollito_rules=False):
             index += 3
             continue
         if phone == "Y" and next_phone == "UW" and after_next == "AH" and after_after == "L":
-            converted.append("yuol" if pollito_rules else "iuol"); index += 4; continue
+            yuw_spelling = (
+                "yu" if index == 0 or index in syllable_starts else "iu"
+            ) if pollito_rules else "iu"
+            converted.append(yuw_spelling + "ol"); index += 4; continue
         if phone == "Y" and next_phone == "UW" and after_next == "L":
-            converted.append("yuol" if pollito_rules else "iuol"); index += 3; continue
+            yuw_spelling = (
+                "yu" if index == 0 or index in syllable_starts else "iu"
+            ) if pollito_rules else "iu"
+            converted.append(yuw_spelling + "ol"); index += 3; continue
         if phone == "Y" and next_phone == "UW":
-            converted.append("yu" if pollito_rules else "iu"); index += 2; continue
+            yuw_spelling = (
+                "yu" if index == 0 or index in syllable_starts else "iu"
+            ) if pollito_rules else "iu"
+            converted.append(yuw_spelling); index += 2; continue
         if phone == "AO" and next_phone == "R":
             converted.append("or"); index += 2; continue
         if phone == "NG" and next_phone == "K":
             converted.append("nk"); index += 2; continue
+        if pollito_rules and phone == "NG" and next_phone == "G":
+            converted.append("n"); index += 1; continue
         if phone in {"UW", "IY", "EY", "AY", "OY"} and next_phone == "L":
             converted.append(phoneme_map.get(phone, phone) + "ol"); index += 2; continue
-        if pollito_rules and next_phone == "L" and phone in _VOWEL_PHONEMES:
+        if pollito_rules and next_phone == "L" and phone in _VOWEL_PHONEMES and phone != "AO":
             following_phone = after_next
             if following_phone not in _VOWEL_PHONEMES:
                 if phone == "AH" and phonemes[index].endswith("0"):
@@ -157,16 +197,42 @@ def _convert_word_to_feliponetica(word, phoneme_map, pollito_rules=False):
 
 def _convert_text_to_feliponetica(text, phoneme_map, pollito_rules=False):
     converted, position = [], 0
-    for match in _WORD_PATTERN.finditer(text):
+    matches = list(_WORD_PATTERN.finditer(text))
+    words = [match.group() for match in matches]
+    pos_tags = [None] * len(words)
+    if words and (
+        pollito_rules
+        or any(word.casefold() in {"live", "wind"} for word in words)
+    ):
+        pos_tags = [tag for _, tag in nltk.pos_tag(words)]
+    for word_index, match in enumerate(matches):
         converted.append(text[position:match.start()])
         word = match.group()
-        if word.casefold() == "and":
+        folded_word = word.casefold()
+        if pollito_rules and folded_word == "an":
+            if word.isupper():
+                converted.append("EN")
+            elif word[0].isupper():
+                converted.append("En")
+            else:
+                converted.append("en")
+        elif folded_word == "and":
             if word.isupper():
                 converted.append("END")
             elif word[0].isupper():
                 converted.append("End")
             else:
                 converted.append("end")
+        elif folded_word == "live":
+            converted.append(
+                "laiv" if pos_tags[word_index] in {"JJ", "JJR", "JJS", "RB"} else "liv"
+            )
+        elif folded_word == "wind":
+            converted.append(
+                "waind"
+                if pos_tags[word_index] in {"VB", "VBD", "VBG", "VBN", "VBP", "VBZ"}
+                else "wind"
+            )
         else:
             converted.append(
                 _convert_word_to_feliponetica(word, phoneme_map, pollito_rules)

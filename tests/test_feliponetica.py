@@ -125,9 +125,9 @@ class FeliponeticaWordApiTests(unittest.TestCase):
             convert_to_feliponetica_pollito("hello,\nworld!").count("\n"),
             1,
         )
-        self.assertIn(
-            "'",
+        self.assertEqual(
             convert_to_feliponetica_pollito("don't stop, well-known!"),
+            "dount stap, weol-noun!",
         )
 
     def test_pollito_yuw_uses_yu_without_changing_gallo(self):
@@ -171,6 +171,100 @@ class FeliponeticaWordApiTests(unittest.TestCase):
         self.assertEqual(
             convert_to_feliponetica(words),
             "iʰk-sai-tuʰd wa˂n-tuʰd ni-duʰd jei-tuʰd en-duʰd foul-duʰd",
+        )
+
+    def test_pollito_transcribes_contractions_and_standalone_an(self):
+        self.assertEqual(
+            convert_to_feliponetica_pollito(
+                "Don't I'm shouldn't wouldn't couldn't"
+            ),
+            "dount aim shu-dent wu-dent ku-dent",
+        )
+        self.assertEqual(
+            convert_to_feliponetica_pollito("I’m shouldn’t"),
+            "aim shu-dent",
+        )
+        self.assertEqual(
+            convert_to_feliponetica_pollito("an An AN and And AND"),
+            "en En EN end End END",
+        )
+        self.assertEqual(convert_to_feliponetica("an"), "aʰn")
+        self.assertEqual(convert_to_feliponetica("don't"), "dount")
+
+    def test_gallo_transcribes_apostrophe_contractions_as_whole_words(self):
+        self.assertEqual(
+            convert_to_feliponetica("Don't I'm shouldn't wouldn't couldn't"),
+            "dount aim shu-dent wu-dent ku-dent",
+        )
+        self.assertEqual(convert_to_feliponetica("I’m"), "aim")
+
+    def test_gallo_maps_final_unstressed_ah0_to_e(self):
+        self.assertEqual(
+            convert_to_feliponetica(
+                "students eaten sudden woman thousand moment shouldn't"
+            ),
+            "stuu-dents i-ten suʰ-den wu-men thˢau-zend mou-ment shu-dent",
+        )
+
+    def test_pos_resolves_live_and_wind_for_both_dialects(self):
+        tags = [("live", "JJ"), ("wind", "VB")]
+        with patch("features.feliponetica.nltk.pos_tag", return_value=tags):
+            self.assertEqual(
+                convert_to_feliponetica_pollito("live wind"),
+                "laiv waind",
+            )
+            self.assertEqual(
+                convert_to_feliponetica("live wind"),
+                "laiv waind",
+            )
+
+        tags = [("live", "VBP"), ("wind", "NN")]
+        with patch("features.feliponetica.nltk.pos_tag", return_value=tags):
+            self.assertEqual(
+                convert_to_feliponetica_pollito("live wind"),
+                "liv wind",
+            )
+            self.assertEqual(
+                convert_to_feliponetica("live wind"),
+                "liv wind",
+            )
+
+    def test_pollito_exceptions_are_case_insensitive(self):
+        words = (
+            "excited lunchbox received visual quiet calm veterinarians "
+            "enthusiastically pronounce incomprehensible worcestershire "
+            "choirs squirrel phenomena tomato tomatoes"
+        )
+        expected = (
+            "ek-sai-ted lanch-baks rii-siivd vi-(shz)u-ol kua-yet kalm "
+            "ve-tr-e-ne-rii-ens in-tuu-zii-a-stik-li prou-nauns "
+            "in-kam-pre-jen-sa-bol wor-ses-tr-shai-r kua-yors sku-wrol "
+            "fa-na-me-ma tou-mei-tou tou-mei-touz"
+        )
+        self.assertEqual(convert_to_feliponetica_pollito(words), expected)
+        self.assertEqual(
+            convert_to_feliponetica_pollito("LUNCHBOX TOMATOES"),
+            "lanch-baks tou-mei-touz",
+        )
+
+    def test_pollito_contextual_sound_rules(self):
+        self.assertEqual(
+            convert_to_feliponetica_pollito("you few huge yule"),
+            "yu fiu jiuch yuol",
+        )
+        self.assertEqual(
+            convert_to_feliponetica_pollito(
+                "students eaten sudden woman thousand moment"
+            ),
+            "stuu-dents ii-ten sa-den wu-men tau-zend mou-ment",
+        )
+        self.assertEqual(
+            convert_to_feliponetica_pollito("today tonight tomorrow"),
+            "tu-dei tu-nait tu-ma-rou",
+        )
+        self.assertEqual(
+            convert_to_feliponetica_pollito("small fall all hungry"),
+            "smal fal al jan-grii",
         )
 
     def test_word_api_fails_closed_when_no_key_is_configured(self):
