@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
 <meta charset="UTF-8">
@@ -297,7 +297,9 @@ p {
 }
 
 .system-column h2 { font-size:clamp(2.2rem,4vw,4rem); }
-.system-column h2 { color:#c9efff; }
+.system-column:not(.dark) h2 { color:#111827; }
+.system-column:not(.dark) p,
+.system-column:not(.dark) strong { color:#1f2937; }
 
 .system-column.dark p { color:#c9efff; }
 
@@ -1175,12 +1177,18 @@ body:has(.hero) .testimonial-window {
 .footer-logo-placeholder { width:min(180px,60vw); height:70px; margin:0 auto 24px; display:grid; place-items:center; border:1px dashed rgba(223,248,255,.4); color:#7897b5; font-family:"Montserrat",sans-serif; }
 
 .hero {
-    background-image:url("{{ url_for('static', filename='images/hero_background.webp') }}") !important;
-    background-position:center !important;
-    background-size:100% 100% !important;
-    background-repeat:no-repeat !important;
     width:100% !important;
     overflow:hidden;
+}
+
+.hero-image {
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
 }
 
 .hero::before {
@@ -1318,6 +1326,821 @@ body:has(.hero) .testimonial-window {
         grid-template-columns:1fr;
     }
 }
+
+.feliponetica-section {
+    background:linear-gradient(135deg,#dff4f8,#f8fdff);
+    color:#111827;
+}
+
+.feliponetica-card {
+    width:min(980px,100%);
+    margin:auto;
+    padding:clamp(24px,4vw,48px);
+    border:1px solid rgba(7,55,120,.12);
+    border-radius:28px;
+    background:rgba(255,255,255,.92);
+    color:#111827;
+    box-shadow:var(--shadow);
+}
+
+.feliponetica-card h2,
+.feliponetica-card h3,
+.feliponetica-card p {
+    color:#111827;
+}
+
+.feliponetica-details {
+    margin-top:clamp(18px,3vh,30px);
+    padding-top:clamp(18px,3vh,24px);
+    border-top:1px solid rgba(7,55,120,.14);
+}
+
+.feliponetica-details h3 {
+    margin-bottom:10px;
+}
+
+.feliponetica-details p {
+    margin:10px 0 0;
+    line-height:1.55;
+}
+
+.course .course-grid {
+    grid-template-columns:minmax(0,1fr);
+    max-width:980px;
+    width:100%;
+}
+
+.course .course-box,
+.course .course-box p,
+.course .course-box li,
+.course .course-box h3 {
+    color:#111827;
+}
+
+.vocabulary-details {
+    width:min(980px,100%);
+    margin:clamp(10px,2vh,18px) 0;
+    padding:clamp(16px,2vw,24px);
+    border:1px solid rgba(201,242,255,.28);
+    border-radius:18px;
+    background:rgba(234,250,255,.10);
+    color:var(--ice);
+}
+
+.vocabulary-details h3 {
+    margin:0 0 8px;
+    color:var(--cyan);
+}
+
+.vocabulary-details p {
+    margin:8px 0 0;
+    color:var(--ice-2);
+    line-height:1.45;
+}
+
+@media (max-width:700px) {
+    .feliponetica-card,
+    .vocabulary-details {
+        border-radius:18px;
+    }
+
+    .feliponetica-details p,
+    .vocabulary-details p {
+        line-height:1.42;
+    }
+}
+
+.social .eyebrow,
+.social h2,
+.social .section-lead,
+.classes .eyebrow,
+.classes h2,
+.classes .section-lead {
+    color:var(--ice) !important;
+}
+
+.system-column.dark :is(h1,h2,h3,h4),
+.course-box.dark :is(h1,h2,h3,h4),
+.feature-card-dark :is(h1,h2,h3,h4),
+.bright-column :is(h1,h2,h3,h4),
+.faq :is(h1,h2,h3,h4),
+.vocabulary :is(h1,h2,h3,h4),
+.social :is(h1,h2,h3,h4),
+.classes :is(h1,h2,h3,h4) {
+    color:var(--ice) !important;
+}
+
+.landing-section:not(.testimonials) h1,
+.landing-section:not(.testimonials) h2 {
+    font-size:2rem !important;
+    line-height:1.2;
+}
+
+.landing-section:not(.testimonials) h3 {
+    font-size:1.25rem !important;
+    line-height:1.3;
+}
+
+.landing-section:not(.testimonials) p,
+.landing-section:not(.testimonials) li {
+    font-size:1rem !important;
+    line-height:1.5;
+}
+
+.landing-section:not(.testimonials) .eyebrow {
+    font-size:.75rem !important;
+}
+
+.footer {
+    font-size:1rem;
+    line-height:1.5;
+}
+
+.footer-logo {
+    display:block;
+    width:min(220px,70vw);
+    height:auto;
+    margin:0 auto 24px;
+    border-radius:8px;
+}
+
+.footer-contact {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px 24px;
+    margin:18px auto;
+}
+
+.footer a {
+    color:var(--ice);
+    text-decoration:underline;
+    text-underline-offset:3px;
+}
+
+.footer a:hover {
+    color:var(--cyan);
+}
+
+.footer-legal {
+    margin-top:18px;
+    color:#c9eaf3;
+    font-size:.875rem;
+}
+
+/* Landing page refresh */
+:root {
+    --navy:#0b192c;
+    --navy-2:#1e3e62;
+    --ice:#e1f7f5;
+    --ice-2:#d5e8f2;
+    --cyan:#83d9d3;
+    --shadow:0 18px 48px rgba(11,25,44,.12);
+    --soft-shadow:0 10px 28px rgba(11,25,44,.08);
+}
+
+body {
+    color:#20354b;
+    background:#fff;
+    font-family:Montserrat,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+.landing-section:not(.hero):not(.testimonials) {
+    padding:clamp(72px,9vw,120px) clamp(20px,6vw,88px) !important;
+}
+
+.landing-section:not(.hero):not(.testimonials) .section-inner {
+    width:min(1160px,100%);
+}
+
+.landing-section:not(.hero):not(.testimonials) h1,
+.landing-section:not(.hero):not(.testimonials) h2 {
+    font-size:clamp(2rem,4vw,3.35rem) !important;
+    line-height:1.12;
+    letter-spacing:-.04em;
+}
+
+.landing-section:not(.hero):not(.testimonials) h3 {
+    font-size:clamp(1.2rem,2vw,1.55rem) !important;
+    line-height:1.25;
+}
+
+.landing-section:not(.hero):not(.testimonials) p,
+.landing-section:not(.hero):not(.testimonials) li {
+    font-size:clamp(.96rem,1.15vw,1.08rem) !important;
+    line-height:1.75;
+}
+
+.landing-section:not(.hero):not(.testimonials) .eyebrow {
+    margin-bottom:16px;
+    color:#397a8a;
+    font-size:.76rem !important;
+    letter-spacing:.16em;
+}
+.landing-section:not(.hero):not(.testimonials) .button {
+    min-height:48px;
+    padding:0 22px;
+    border-radius:999px;
+    box-shadow:0 8px 20px rgba(11,25,44,.16);
+}
+.landing-section:not(.hero):not(.testimonials) .button:hover,
+.landing-section:not(.hero):not(.testimonials) .button:active {
+    transform:translateY(-2px);
+    box-shadow:0 10px 24px rgba(11,25,44,.2);
+}
+
+.system {
+    color:var(--navy);
+    background:linear-gradient(180deg,#f7fbfc 0%,#eaf6f7 100%);
+}
+
+.system .section-inner,
+.feature-section,
+.classes-section {
+    display:block;
+}
+
+.system .section-inner > h2 {
+    max-width:790px;
+    margin-bottom:34px;
+}
+
+.system .system-grid {
+    display:block;
+    max-height:none;
+}
+
+.philosophy-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:22px;
+}
+
+.philosophy-grid .comparison-column {
+    min-height:220px;
+    padding:clamp(24px,3vw,38px);
+    border:1px solid rgba(30,62,98,.1);
+    border-radius:20px;
+    background:#fff;
+    box-shadow:var(--soft-shadow);
+}
+
+.philosophy-grid .comparison-column h3 { margin:0 0 14px; }
+.philosophy-grid .comparison-column p { margin:0; color:#5a6e7d; }
+.philosophy-grid .bright-column {
+    color:#fff;
+    background:linear-gradient(140deg,#0b192c,#1e3e62);
+}
+.philosophy-grid .bright-column p { color:#d5e8f2; }
+
+.visual-placeholder {
+    position:relative;
+    display:flex;
+    min-width:0;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    border:1px solid rgba(30,62,98,.14);
+    border-radius:20px;
+    background:linear-gradient(145deg,#fff,#eaf6f7);
+    box-shadow:var(--soft-shadow);
+}
+
+.comparison-art {
+    aspect-ratio:16 / 9;
+    margin-top:28px;
+    padding:clamp(18px,4vw,44px);
+    gap:clamp(12px,3vw,36px);
+}
+
+.contrast-side {
+    display:flex;
+    width:50%;
+    min-height:130px;
+    flex-direction:column;
+    justify-content:center;
+    gap:14px;
+    padding:clamp(12px,2.4vw,26px);
+    border-radius:16px;
+    background:rgba(255,255,255,.82);
+}
+
+.contrast-label {
+    color:#526a7d;
+    font-size:clamp(.65rem,1vw,.8rem);
+    font-weight:800;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+}
+
+.puzzle-pieces,
+.flow-chain,
+.step-visual,
+.game-screens,
+.classroom-window {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+}
+
+.puzzle-pieces span {
+    display:grid;
+    width:34px;
+    height:34px;
+    place-items:center;
+    border-radius:8px;
+    background:#f7d8d2;
+    color:#a34640;
+    font-weight:800;
+    transform:rotate(-8deg);
+}
+
+.puzzle-pieces span:nth-child(2) { transform:translateY(12px) rotate(9deg); }
+.puzzle-pieces span:nth-child(3) { transform:rotate(5deg); }
+.flow-chain { flex-wrap:wrap; }
+.flow-chain span {
+    display:grid;
+    width:clamp(40px,6vw,58px);
+    aspect-ratio:1;
+    place-items:center;
+    border-radius:50%;
+    background:#e1f7f5;
+    color:#1e3e62;
+    font-size:clamp(1rem,2vw,1.4rem);
+    box-shadow:0 5px 14px rgba(30,62,98,.1);
+}
+.flow-chain b { color:#438e99; }
+
+.feliponetica-section {
+    color:var(--navy);
+    background:#fff;
+}
+
+.feliponetica-section .section-inner { max-width:1160px; }
+.feliponetica-section .section-inner > h2 { max-width:720px; margin-bottom:12px; }
+.method-intro { max-width:690px; color:#617382; }
+.method-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+    margin:34px 0 26px;
+}
+.method-card {
+    min-height:220px;
+    padding:22px;
+    border:1px solid rgba(30,62,98,.1);
+    border-radius:18px;
+    background:#f8fbfc;
+    box-shadow:var(--soft-shadow);
+}
+.method-card .step-number {
+    display:grid;
+    width:44px;
+    height:44px;
+    margin-bottom:20px;
+    place-items:center;
+    border-radius:50%;
+    background:#1e3e62;
+    color:#fff;
+    font-size:.83rem;
+    font-weight:800;
+    box-shadow:0 0 0 6px #e1f7f5;
+}
+.method-card h3 { margin:0 0 9px; color:var(--navy); }
+.method-card p { margin:0; color:#617382; }
+.method-banner {
+    aspect-ratio:21 / 9;
+    min-height:150px;
+    padding:24px;
+    background:linear-gradient(125deg,#0b192c,#1e3e62);
+}
+.method-banner .step-visual {
+    width:min(900px,100%);
+    justify-content:space-between;
+}
+.step-visual span {
+    display:grid;
+    width:clamp(48px,7vw,72px);
+    aspect-ratio:1;
+    place-items:center;
+    border:1px solid rgba(225,247,245,.45);
+    border-radius:50%;
+    background:rgba(225,247,245,.12);
+    color:#e1f7f5;
+    font-size:clamp(1.15rem,2.3vw,1.8rem);
+}
+.step-visual i {
+    height:2px;
+    flex:1;
+    margin:0 12px;
+    background:linear-gradient(90deg,#83d9d3,#fff);
+}
+
+.games {
+    background:#f2f7f9;
+}
+.games .feature-section > h2 { margin-bottom:12px; }
+.games .section-lead { max-width:720px; color:#617382; }
+.games .feature-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
+    margin:34px 0 28px;
+}
+.games .feature-card {
+    display:flex;
+    min-height:260px;
+    flex-direction:column;
+    align-items:flex-start;
+    padding:28px;
+    border:1px solid rgba(30,62,98,.1);
+    border-radius:18px;
+    background:#fff;
+    color:var(--navy);
+    box-shadow:var(--soft-shadow);
+}
+.games .feature-card-dark {
+    color:#fff;
+    background:linear-gradient(145deg,#0b192c,#1e3e62);
+}
+.games .feature-card h3 { margin:8px 0; }
+.games .feature-card p { flex:1; color:#617382; }
+.games .feature-card-dark p { color:#d5e8f2; }
+.games .feature-number { color:#438e99; }
+.games .feature-card .button { margin-top:12px; }
+.game-preview {
+    aspect-ratio:16 / 6;
+    min-height:190px;
+    padding:20px;
+    background:radial-gradient(circle at 50% 20%,#fff,#eaf6f7);
+}
+.game-screens { width:100%; height:100%; align-items:flex-end; }
+.game-screen {
+    width:34%;
+    min-height:120px;
+    padding:14px;
+    border:1px solid #d5e4e9;
+    border-radius:14px;
+    background:#fff;
+    box-shadow:0 12px 25px rgba(11,25,44,.12);
+}
+.game-screen b { display:block; margin-bottom:12px; color:#1e3e62; font-size:.8rem; }
+.game-screen span { display:block; height:8px; margin:7px 0; border-radius:8px; background:#e1f7f5; }
+.game-screen span:nth-child(3) { width:72%; background:#d8e6f4; }
+.game-screen span:nth-child(4) { width:48%; background:#f7e7c9; }
+.game-screen.mobile {
+    width:18%;
+    min-height:150px;
+    border:5px solid #1e3e62;
+    border-radius:20px;
+}
+.game-screen.mobile b { font-size:.65rem; }
+.game-screen.mobile span { height:6px; }
+
+.course {
+    color:var(--navy);
+    background:#fff;
+}
+.course .section-inner { display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,6vw,76px); align-items:center; }
+.course .course-intro { min-width:0; }
+.course .course-intro h2 { margin-bottom:18px; }
+.course .course-intro > p { color:#617382; }
+.course .course-grid { max-width:none; }
+.course .course-box {
+    padding:0;
+    background:transparent;
+    box-shadow:none;
+}
+.course .course-box h3 { margin:0 0 12px; color:#1e3e62; }
+.course .course-box ul { margin:0 0 18px; padding:0; list-style:none; }
+.course .course-box li { position:relative; margin:12px 0; padding-left:26px; color:#526a7d; }
+.course .course-box li::before { position:absolute; left:0; color:#318b85; content:"✓"; font-weight:900; }
+.course .course-box p { color:#617382; }
+.family-visual {
+    aspect-ratio:4 / 3;
+    padding:24px;
+    background:linear-gradient(145deg,#e1f7f5,#eef3fb 56%,#f9e9d8);
+}
+.family-card {
+    display:flex;
+    width:min(410px,92%);
+    min-height:220px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    padding:24px;
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:22px;
+    background:rgba(255,255,255,.78);
+    box-shadow:0 18px 42px rgba(30,62,98,.12);
+    text-align:center;
+}
+.family-avatars { display:flex; gap:14px; }
+.family-avatar {
+    display:grid;
+    width:72px;
+    aspect-ratio:1;
+    place-items:center;
+    border-radius:50%;
+    background:#d6e8f4;
+    font-size:2rem;
+}
+.family-avatar.child { background:#f8dfc9; }
+.family-card strong { color:#1e3e62; }
+.family-card small { color:#617382; }
+
+.classes {
+    color:#fff;
+    background:linear-gradient(145deg,#0b192c,#1e3e62);
+}
+.classes .section-inner { display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(32px,6vw,76px); align-items:center; }
+.classes .eyebrow { color:#83d9d3 !important; }
+.classes h2 { margin-bottom:14px; color:#fff !important; }
+.classes .section-lead { color:#d5e8f2 !important; }
+.class-details { display:grid; gap:12px; margin:24px 0; }
+.class-detail { display:grid; grid-template-columns:24px 1fr; column-gap:10px; align-items:start; }
+.class-detail::before { grid-row:span 2; color:#83d9d3; content:"✓"; font-weight:900; }
+.class-detail strong { color:#fff; }
+.class-detail span { color:#c9dbe7; }
+.classroom-visual {
+    aspect-ratio:16 / 9;
+    padding:clamp(16px,3vw,30px);
+    background:linear-gradient(145deg,#203f62,#0b192c);
+}
+.classroom-window {
+    width:100%;
+    height:100%;
+    align-items:stretch;
+    padding:12px;
+    border:1px solid rgba(225,247,245,.32);
+    border-radius:14px;
+    background:#eef4f7;
+}
+.classroom-teacher {
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:14px;
+    border-radius:9px;
+    background:radial-gradient(circle at 50% 30%,#e4bda1 0 11%,transparent 12%),linear-gradient(155deg,#dcecf0 0 52%,#6e94a5 53%);
+    color:#fff;
+    font-size:.75rem;
+    font-weight:700;
+}
+.classroom-notes {
+    display:flex;
+    width:36%;
+    flex-direction:column;
+    justify-content:center;
+    gap:10px;
+    padding:12px;
+    border-radius:9px;
+    background:#fff;
+}
+.classroom-notes strong { color:#1e3e62; font-size:.75rem; }
+.classroom-notes span { height:7px; border-radius:6px; background:#dce9ef; }
+.classroom-notes span:nth-of-type(2) { width:70%; background:#b8e3df; }
+
+.vocabulary {
+    color:#fff;
+    background:linear-gradient(145deg,#0b192c,#1e3e62);
+}
+.vocabulary .feature-section > h2 { color:#fff; }
+.vocabulary .section-lead { color:#d5e8f2; }
+.vocabulary-details {
+    max-width:100%;
+    border-color:rgba(225,247,245,.18);
+    border-radius:18px;
+    background:rgba(225,247,245,.08);
+}
+.vocabulary-board {
+    width:min(680px,100%);
+    height:clamp(180px,26vw,260px);
+    margin:26px auto;
+    border-radius:20px;
+    background:
+        radial-gradient(circle at 50% 50%,rgba(131,217,211,.18),transparent 30%),
+        linear-gradient(145deg,rgba(225,247,245,.12),rgba(225,247,245,.04));
+    box-shadow:inset 0 0 0 1px rgba(225,247,245,.16);
+}
+.vocab-orbit {
+    width:clamp(66px,8vw,92px);
+    background:#fff;
+}
+.vocab-orbit-main { left:calc(50% - 46px); top:calc(50% - 46px); background:#83d9d3; }
+.vocab-orbit-one { left:12%; top:13%; }
+.vocab-orbit-two { right:12%; top:17%; }
+.vocab-orbit-three { left:22%; bottom:10%; }
+
+@media (max-width:800px) {
+    .method-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .course .section-inner,
+    .classes .section-inner { grid-template-columns:1fr; }
+    .course .section-inner { gap:28px; }
+    .classes .section-inner { gap:28px; }
+    .game-preview { aspect-ratio:16 / 8; }
+}
+
+@media (max-width:600px) {
+    .philosophy-grid,
+    .games .feature-grid,
+    .method-grid { grid-template-columns:1fr; }
+    .philosophy-grid .comparison-column { min-height:0; }
+    .comparison-art { aspect-ratio:4 / 3; gap:8px; padding:12px; }
+    .contrast-side { min-height:155px; padding:10px; }
+    .puzzle-pieces { flex-wrap:wrap; }
+    .puzzle-pieces span { width:27px; height:27px; }
+    .flow-chain { gap:5px; }
+    .flow-chain span { width:36px; }
+    .flow-chain b { font-size:.75rem; }
+    .method-card { min-height:0; }
+    .method-banner { aspect-ratio:4 / 1; min-height:120px; }
+    .step-visual i { margin:0 5px; }
+    .game-preview { aspect-ratio:4 / 3; }
+    .game-screen { width:39%; padding:10px; }
+    .game-screen.mobile { width:24%; }
+    .family-visual { padding:14px; }
+    .family-card { min-height:200px; }
+    .classroom-window { padding:8px; }
+    .classroom-notes { width:40%; padding:8px; }
+    .classroom-teacher { padding:8px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+
+main { display:flex; flex-direction:column; }
+main > .landing-section { flex:0 0 auto; }
+#inicio { order:0; }
+#sistema { order:1; }
+#feliponetica { order:2; }
+#testimonios { order:3; }
+#juegos { order:4; }
+#curso { order:5; }
+#clases-con-fundador { order:6; }
+#vocabulario { order:7; }
+#faq { order:8; }
+#por-que { order:9; }
+#redes { order:10; }
+
+.system .section-inner > .system-grid { display:none !important; }
+.system .section-inner > .eyebrow:not(:first-child) { display:none; }
+.feliponetica-card { display:none; }
+.course .section-inner { display:block; }
+.family-layout { display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,6vw,76px); align-items:center; }
+.family-copy h2 { margin-bottom:18px; }
+.family-copy > p,
+.family-feature p { color:#617382; }
+.family-feature { margin:22px 0; }
+.family-feature h3 { margin:0 0 6px; color:#1e3e62; }
+.family-feature p { margin:0; }
+.course-intro,
+.course-grid { display:none !important; }
+.classes-section { display:block !important; }
+.classes-refresh { display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(32px,6vw,76px); align-items:center; }
+.classes-refresh .class-details { display:grid; }
+.classes-refresh .class-detail { color:#fff; }
+.classes-section > .eyebrow,
+.classes-section > h2,
+.classes-section > .section-lead,
+.classes-section > .class-details,
+.classes-section > .button { display:none !important; }
+.vocabulary .feature-section { display:block; }
+.vocabulary-board { margin:30px auto; }
+
+@media (max-width:800px) {
+    .family-layout,
+    .classes-refresh { grid-template-columns:1fr; }
+}
+
+.navbar {
+    padding:0 !important;
+    background:rgba(5,18,40,.94);
+    box-shadow:0 12px 35px rgba(0,0,0,.24);
+    transform:translateY(0) !important;
+    transition:none;
+}
+.nav-container {
+    position:relative;
+    width:100%;
+    min-height:0;
+    margin:0;
+    padding:10px 12px;
+    display:block;
+}
+.menu-toggle {
+    display:flex;
+    width:48px;
+    height:48px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    padding:0;
+    border:1px solid rgba(225,247,245,.25);
+    border-radius:14px;
+    background:rgba(225,247,245,.08);
+    cursor:pointer;
+}
+.menu-toggle span {
+    display:block;
+    width:21px;
+    height:2px;
+    border-radius:2px;
+    background:#e1f7f5;
+    transition:transform .2s ease,opacity .2s ease;
+}
+.menu-toggle[aria-expanded="true"] span:first-child { transform:translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+.menu-toggle[aria-expanded="true"] span:last-child { transform:translateY(-7px) rotate(-45deg); }
+.menu-toggle:focus-visible,
+.nav-links a:focus-visible {
+    outline:3px solid #83d9d3;
+    outline-offset:3px;
+}
+.nav-links {
+    position:absolute;
+    top:calc(100% + 6px);
+    left:12px;
+    z-index:101;
+    display:grid;
+    width:min(290px,calc(100vw - 24px));
+    gap:3px;
+    padding:10px;
+    border:1px solid rgba(225,247,245,.18);
+    border-radius:16px;
+    background:rgba(11,25,44,.98);
+    box-shadow:0 18px 42px rgba(0,0,0,.32);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:translateY(-8px);
+    transition:opacity .18s ease,transform .18s ease,visibility .18s ease;
+}
+.navbar.menu-open .nav-links {
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translateY(0);
+}
+body:has(.hero) .navbar .nav-links a {
+    display:flex;
+    min-height:42px;
+    align-items:center;
+    padding:9px 12px;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    box-shadow:none;
+    color:#e1f7f5;
+    font-size:.9rem;
+    text-decoration:none;
+    transform:none;
+}
+body:has(.hero) .navbar .nav-links a:hover {
+    background:rgba(131,217,211,.14);
+    color:#83d9d3;
+    box-shadow:none;
+    transform:none;
+}
+body:has(.hero) .navbar {
+    background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+}
+.menu-toggle {
+    border-color:rgba(225,247,245,.34);
+    background:rgba(11,25,44,.92);
+    box-shadow:0 6px 18px rgba(0,0,0,.24);
+}
+.nav-links {
+    width:min(240px,calc(100vw - 24px));
+    height:auto;
+    max-height:calc(100vh - 84px);
+    grid-auto-rows:min-content;
+    align-content:start;
+    gap:1px;
+    padding:7px;
+    overflow-y:auto;
+}
+body:has(.hero) .navbar .nav-links a {
+    min-height:34px;
+    padding:6px 10px;
+    line-height:1.25;
+}
+.landing-section:not(.hero):not(.testimonials) {
+    padding:clamp(112px,11vw,168px) clamp(20px,6vw,88px) !important;
+}
+@media (prefers-reduced-motion:reduce) {
+    .menu-toggle span,
+    .nav-links { transition:none; }
+}
 </style>
 </head>
 
@@ -1325,13 +2148,15 @@ body:has(.hero) .testimonial-window {
 
 <!-- =========================================================
      NAVIGATION
-     Hidden during hero. Appears after scrolling.
+     Compact menu pinned to the top-left.
      ========================================================= -->
 
 <nav class="navbar" id="site-nav">
 <div class="nav-container">
-<a href="/" class="logo">Feliponetica <span>Inglés</span></a>
-<div class="nav-links">
+<button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="primary-navigation">
 <a href="{{ url_for('feliponetica.feliponetica_ingles') }}">Feliponetica</a>
 <a href="/vocab_drill">Vocabulary</a>
 <a href="/about">Nosotros</a>
@@ -1341,7 +2166,11 @@ body:has(.hero) .testimonial-window {
 <a href="{{ url_for('test_center') }}">Test Center</a>
 <a href="/course">Curso</a>
 <a href="{{ url_for('live_classes') }}">Clases</a>
+{% if session.get('username') or session.get('user_id') %}
 <a href="{{ url_for('logout') }}">Salir</a>
+{% else %}
+<a href="{{ url_for('login') }}">Log in</a>
+{% endif %}
 </div>
 </div>
 </nav>
@@ -1353,6 +2182,7 @@ body:has(.hero) .testimonial-window {
      ========================================================= -->
 
 <section class="hero landing-section" id="inicio">
+<img class="hero-image" src="{{ url_for('static', filename='images/hero_background.webp') }}" alt="The Total Picture Method: master English with interconnected grammar. Start learning now.">
 </section>
 
 <!-- =========================================================
@@ -1362,6 +2192,33 @@ body:has(.hero) .testimonial-window {
 <section class="system landing-section" id="sistema">
 <div class="section-inner">
 
+<div class="eyebrow">THE FELIPONETICA PHILOSOPHY</div>
+<h2>Why traditional English courses leave you stuck.</h2>
+<div class="comparison-grid philosophy-grid">
+<article class="comparison-column muted-column">
+<span class="contrast-label">The old way</span>
+<h3>The Bottleneck</h3>
+<p>Most courses teach isolated rules and endless vocabulary lists. You study, pass a test, and forget it a month later—still unsure how to join a real conversation.</p>
+</article>
+<article class="comparison-column bright-column">
+<span class="contrast-label">The Feliponetica way</span>
+<h3>The Solution</h3>
+<p>The Total Picture Method puts high-frequency conversational patterns first. If you can <strong>say it</strong>, you can understand it, read it, and write it. Speaking is the key to total fluency.</p>
+</article>
+</div>
+<div class="visual-placeholder comparison-art" role="img" aria-label="Traditional disconnected study contrasted with a connected path from sound to real conversation">
+<div class="contrast-side">
+<span class="contrast-label">Traditional learning</span>
+<div class="puzzle-pieces" aria-hidden="true"><span>?</span><span>!</span><span>×</span><span>?</span></div>
+<strong>Rules. Lists. Stress.</strong>
+</div>
+<div class="contrast-side">
+<span class="contrast-label">Feliponetica</span>
+<div class="flow-chain" aria-hidden="true"><span>♫</span><b>→</b><span>◉</span><b>→</b><span>▤</span><b>→</b><span>☏</span></div>
+<strong>Sound to conversation.</strong>
+</div>
+</div>
+
 <div class="eyebrow">EL SISTEMA</div>
 
 <div class="system-grid">
@@ -1370,7 +2227,7 @@ body:has(.hero) .testimonial-window {
 
 <div class="system-column">
 <h2>Total Picture Method.</h2>
-<p>Todo conecta: gramática, lectura, escritura y comprensión en una sola imagen.</p>
+<p>Cuando empieza la gramática, ves la versión completa y simplificada de las cosas en lugar de un montón de reglas sueltas que lo revuelven todo. Crea un mapa mental que se refuerza constantemente durante todo el proceso de aprendizaje para facilitar aprender lo que es más importante.</p>
 
 <div class="system-list">
 <div class="system-pill">Gramática</div>
@@ -1388,25 +2245,46 @@ body:has(.hero) .testimonial-window {
 
 <div class="system-column dark">
 <div class="eyebrow">SPEAKING + LISTENING</div>
-<h1>Feliponetica.</h1>
-<p>Pronunciación clara para quienes aprendemos inglés desde el español.</p>
+<h1>El Sistema.</h1>
+<p>El objetivo de todo esto es hablar con las personas. NO leer, NO escribir, NO entender, porque puedes hacer todo eso y AÚN ASÍ no poder comunicarte. Pero si puedes DECIRLO, ¡es tuyo! Punto. Si puedes decirlo, puedes entenderlo. Punto. Si puedes decirlo, leer y escribir quedan a un pequeño paso, si es que no los adquiriste ya en el camino. Hablar es la clave. Recuperación y reproducción autónoma del idioma. Si puedes decirlo, puedes comunicarte. Punto.</p>
 
-<div class="mini-buttons">
-<a href="{{ url_for('feliponetica.feliponetica_ingles') }}" class="button button-light">Feliponetica</a>
-<a href="{{ url_for('feliponetica.feliponetica_ingles') }}" class="button button-light">La pronunciación sin miedo</a>
-<a href="/lessons" class="button button-light">Palabras mojadas</a>
-<a href="/lessons" class="button button-light">Lecciones hechas por un Mexicano para Mexicanos</a>
-</div>
-
-<p style="margin-top:30px;"><strong>Palabra viva.</strong><br>Imagen → audio → uso real</p>
+<p>Cada lección está estructurada con una estructura de pregunta-respuesta o afirmación-réplica para que todo pase de inmediato a un uso conversacional real. Bloques pequeños que pueden usarse para formar conversaciones. Los guiones están bien, pero la conversación real es fluida y espontánea. Esto te enseñará a ser justo así: cómo perder el miedo a hablar y cómo no quedarte atorado sin nada que decir. El vocabulario se entrega en conjuntos conforme llega en los bloques conversacionales naturales. Y sin palabras nuevas que no hayas visto antes.</p>
 
 <div class="visual-aid">Visual / audio → palabra escrita → Feliponetica → uso real</div>
-
-<p style="margin-top:30px;">Cada lección alimenta tu <strong>Vocabulary Bank</strong>.</p>
-
-<a href="/vocab_drill" class="button button-light">Ver mi Vocabulary Bank</a>
 </div>
 
+</div>
+</div>
+</section>
+
+<!-- =========================================================
+     FELIPONETICA — SECCIÓN INDEPENDIENTE
+     ========================================================= -->
+
+<section class="feliponetica-section landing-section" id="feliponetica">
+<div class="section-inner feliponetica-inner">
+<div class="eyebrow">HOW EVERY LESSON WORKS</div>
+<h2>A four-step engine for real-world English.</h2>
+<p class="method-intro">Every lesson connects sound, meaning, speaking, and repetition—so new language moves into active use.</p>
+<div class="method-grid">
+<article class="method-card"><span class="step-number">01</span><h3>Listen &amp; Visualize</h3><p>Experience language through audio and rich visual context—not random isolated words.</p></article>
+<article class="method-card"><span class="step-number">02</span><h3>Master the Sound</h3><p>Learn North American pronunciation patterns with Feliponetica, so you can speak with confidence.</p></article>
+<article class="method-card"><span class="step-number">03</span><h3>Script-Free Conversation</h3><p>Practice structured question-and-answer patterns designed for spontaneous, real-world flow.</p></article>
+<article class="method-card"><span class="step-number">04</span><h3>Contextual Retention</h3><p>Grow your vocabulary inside active conversation blocks that bring useful language back again.</p></article>
+</div>
+<div class="visual-placeholder method-banner" role="img" aria-label="Four connected learning steps: listen, master sound, speak, and retain">
+<div class="step-visual" aria-hidden="true"><span>耳</span><i></i><span>♫</span><i></i><span>☏</span><i></i><span>◈</span></div>
+</div>
+<p><a href="{{ url_for('feliponetica.feliponetica_ingles') }}" class="button">Explore Feliponetica</a></p>
+<div class="feliponetica-card">
+<h2>Feliponetica.</h2>
+<p>La pronunciación es clave. Si no puedes decirlo bien, te vuelves miedoso. Aprende los sonidos primero. No vas a hablar como nativo desde el primer día, pero Feliponetica te permite hablar y que te entiendan, ¡desde el primer día! Empieza tu camino con Feliponetica.</p>
+<a href="{{ url_for('feliponetica.feliponetica_ingles') }}" class="button button-light">Feliponetica</a>
+<div class="feliponetica-details">
+<h3>Enseñanza y pronunciación</h3>
+<p>En mi experiencia enseñando inglés vi 2 preocupaciones principales en 2 grupos distintos de estudiantes. Para quienes apenas empezaban era: 1. pronunciación, y 2. la introducción de palabras nuevas en lecciones que no se habían cubierto antes, lo que generaba confusión (miedo). Para quienes ya tenían algo de conocimiento y comprensión era: 1. pronunciación, y 2. vocabulario: entendían lo básico y podían comunicar ideas, pero se quedaban atorados constantemente porque no sabían cierta palabra que querían decir.</p>
+<p>La pronunciación está siempre a la mano con Feliponetica. La creé porque a mis estudiantes les encantaba la forma en que por fin hacía que los sonidos tuvieran sentido y porque no siempre podía estar ahí para todos ellos todo el tiempo. Ahora sí puedo, a través de Feliponetica. Esta es una representación muy cercana de la pronunciación del inglés norteamericano. Es donde crecí.</p>
+</div>
 </div>
 </div>
 </section>
@@ -1446,22 +2324,44 @@ body:has(.hero) .testimonial-window {
      ========================================================= -->
 <section class="course landing-section" id="curso">
     <div class="section-inner">
+        <div class="family-layout">
+            <div class="family-copy">
+                <div class="eyebrow">BUILT FOR REAL LIFE &amp; FAMILIES</div>
+                <h2>Make English part of your daily environment.</h2>
+                <p>Build natural reflexes with guided habits that bring English into the moments you already live—starting with your phone, the media you enjoy, and everyday conversations.</p>
+                <div class="family-feature">
+                    <h3>Daily Integration</h3>
+                    <p>Small, practical changes help you keep hearing and using English beyond lesson time.</p>
+                </div>
+                <div class="family-feature">
+                    <h3>Adults + Kids Team Learning</h3>
+                    <p>Team up with your children through shared learning modules and turn practice into a fun family routine.</p>
+                </div>
+                <a href="/course" class="button">Explore the Course</a>
+            </div>
+            <div class="visual-placeholder family-visual" role="img" aria-label="Parent and child learning English together on a tablet">
+                <div class="family-card">
+                    <div class="family-avatars" aria-hidden="true"><span class="family-avatar">👩</span><span class="family-avatar child">🧒</span></div>
+                    <strong>Parent &amp; Child Team Module</strong>
+                    <small>Learn together. Practice every day.</small>
+                </div>
+            </div>
+        </div>
         <div class="course-intro">
             <div class="eyebrow">EL CURSO</div>
                 <h2>Elige tu camino.</h2>
+                <p>Hacer que el inglés sea parte de tu vida. A lo largo del curso recibirás sugerencias sobre cómo hacer que el inglés sea parte de tu vida diaria. La verdad del asunto es que, sin importar qué tan bueno sea un curso, si solo aprendes en un entorno determinado, te resultará muy difícil alcanzar un uso natural de alto nivel. Solo mediante estímulo constante se logrará esto. Desde cambiar el idioma de tu teléfono, hasta iniciar conversaciones al azar con personas, hasta cambiar lo que escuchas, lo que ves e incluso con quién pasas tu tiempo. Qué tan lejos llegues y qué tan rápido llegues ahí dependerá más de estos cambios, porque estos cambios son la práctica continua que a la mayoría le falta y la razón por la que tantos se rinden antes de alcanzar su meta.</p>
      <div class="course-grid">
-    <!-- FREE -->
         <div class="course-box">
-            
-            <p>Tu primer paso hacia una pronunciación y entendimiento natural.</p>
+                <h3>Elementos / Módulos</h3>
                 <ul>
-                <li>Feliponetica Pollito y Gallo</li>
-            <li>Vocabulario Visual y Auditorio</li>
-                <li>Juegos De Informacion Fundamental</li>
-                <li>PDFs hechos por el Fundador y Creador</li>
-                <li>Fundamentos del Total Picture Method</li>
+                <li>Preguntas y respuestas</li>
+                <li>Situaciones y sus declaraciones</li>
+                <li>Vocabulario aprendido en contexto conversacional</li>
+                <li>Módulo adultos con hijos: enseña cómo enseñarle a tus hijos a la misma vez, cómo volverse un equipo poderoso y facilitar su aprendizaje juntos.</li>
                 </ul>
-                <h3>Y MUCHO MAS!</h3>
+                <h3>Ruta completa</h3>
+                <p>Ruta completa de todo lo que debes de saber. Ya que tengas todas las reglas y el orden automático, es un caso de seguir practicando cada tema con nuevo vocabulario.</p>
                 <a href="/course" class="button">Empezar gratis</a>
         </div>
         </div>
@@ -1479,7 +2379,7 @@ body:has(.hero) .testimonial-window {
 <div class="eyebrow">PREGUNTAS FRECUENTES</div>
 <div class="faq-item">
 <h3>¿Esta plataforma es gratis?</h3>
-<p>Sí. Por el momento todoas las herramientas principales están disponibles gratis para todos los estudiantes.</p>
+<p>Sí. Por el momento todas las herramientas principales están disponibles gratis para todos los estudiantes.</p>
 </div>
 
 <div class="faq-item">
@@ -1489,7 +2389,7 @@ body:has(.hero) .testimonial-window {
 
 <div class="faq-item">
 <h3>¿Puedo seguir mi progreso?</h3>
-<p>Sí. Las herramientas integradas te permiten medir tu avance y construir tu Vocabulary Bank.</p>
+<p>Solo cuando empiezas a tomar el curso. De lo contrario, te muestra los resultados al final de cada actividad únicamente.</p>
 </div>
 
 </div>
@@ -1501,13 +2401,20 @@ body:has(.hero) .testimonial-window {
 
 <section class="games landing-section" id="juegos">
 <div class="section-inner feature-section">
-<div class="eyebrow">JUEGOS</div>
-<h2>Practica sin sentir que estas estudiando.</h2>
-<p class="section-lead">Retos cortos para reaccionar, escuchar, ordenar y hablar. Cada intento te da una pista nueva.</p>
+<div class="eyebrow">LOW-PRESSURE PRACTICE</div>
+<h2>Build muscle memory with interactive games.</h2>
+<p class="section-lead">Practice core grammatical patterns and question-response structures in a zero-stress environment.</p>
 <div class="feature-grid">
-<article class="feature-card"><span class="feature-number">01</span><h3>Reto relampago</h3><p>Elige la respuesta correcta antes de que se acabe el tiempo.</p><a href="/verb_conjugation_game" class="button">Jugar</a></article>
-<article class="feature-card feature-card-dark"><span class="feature-number">02</span><h3>Construye la frase</h3><p>Ordena las piezas y descubre por que la frase funciona.</p><a href="/lessons" class="button button-light">Probar</a></article>
-<article class="feature-card"><span class="feature-number">03</span><h3>Escucha y atrapa</h3><p>Relaciona el sonido con la palabra antes de que desaparezca.</p><a href="/vocab_drill" class="button">Empezar</a></article>
+<article class="feature-card"><span class="feature-number">01</span><h3>Phantom Pronouns</h3><p>Master sentence foundations and pronoun agreement with instant visual feedback.</p><a href="/phantom-pronouns/game" class="button">Play Phantom Pronouns</a></article>
+<article class="feature-card feature-card-dark"><span class="feature-number">02</span><h3>Bully Beatdown</h3><p>Target your weak spots and reinforce core grammar rules through focused repetition.</p><a href="/games" class="button button-light">Explore Games</a></article>
+<article class="feature-card"><span class="feature-number">03</span><h3>Quanderous Questions</h3><p>Train your brain to form and answer conversational questions naturally on the fly.</p><a href="/question-game/game" class="button">Play Quanderous Questions</a></article>
+</div>
+<div class="visual-placeholder game-preview" role="img" aria-label="Game previews shown on desktop and mobile screens">
+<div class="game-screens" aria-hidden="true">
+<div class="game-screen"><b>Phantom Pronouns</b><span></span><span></span><span></span></div>
+<div class="game-screen mobile"><b>Play</b><span></span><span></span><span></span></div>
+<div class="game-screen"><b>Quanderous Questions</b><span></span><span></span><span></span></div>
+</div>
 </div>
 </div>
 </section>
@@ -1519,19 +2426,17 @@ body:has(.hero) .testimonial-window {
 <section class="vocabulary landing-section" id="vocabulario">
 <div class="section-inner feature-section">
 <div class="eyebrow">VOCABULARIO</div>
-<h2>Tu banco de palabras se convierte en un mapa.</h2>
-<p class="section-lead">No memorices listas sueltas. Descubre palabras por imagen, sonido, movimiento y uso real.</p>
+<h2>Vocabulary Bank.</h2>
+<p class="section-lead">El Vocabulary Bank es una forma de seguir tu progreso a través de todas las distintas partes de la oración y ver un cálculo aproximado de la cantidad de información que puedes decir. ¡SABES MUCHO MÁS DE LO QUE CREES!</p>
+<div class="vocabulary-details">
+<h3>Vocabulario y retención</h3>
+<p>El vocabulario es algo interminable en cualquier idioma, pero quiero llevarte al punto en el que sepas casi todo lo que dirás rápidamente. Hay muchas formas de aprender vocabulario e incluso he inventado algunas muy buenas. Si quieres más vocabulario, recibirás todo lo que puedas manejar.</p>
+<p>El vocabulario se aprende mejor en contexto. Hay conjuntos de vocabulario que se activarán una vez que se complete una lección. Solo hay cierta cantidad de reglas gramaticales y una gran cantidad de vocabulario. Así que los conjuntos de vocabulario se aprenderán a través de un módulo de lección que ya se haya completado. Las reglas se reafirmarán y el nuevo vocabulario será el verdadero enfoque.</p>
+<p>Hago esto porque veo que los estudiantes estudian, hacen un examen, sacan buena calificación y un mes después han olvidado casi todo. Bajo mi supervisión no.</p>
+</div>
 <div class="vocabulary-board"><div class="vocab-orbit vocab-orbit-main">audio</div><div class="vocab-orbit vocab-orbit-one">imagen</div><div class="vocab-orbit vocab-orbit-two">frase</div><div class="vocab-orbit vocab-orbit-three">voz</div></div>
 <a href="/vocab_drill" class="button">Abrir Vocabulary Bank</a>
 </div>
-</section>
-
-<!-- =========================================================
-    08 — LA IDEA
-    ========================================================= -->
-
-<section class="idea landing-section" id="idea">
-<div class="section-inner split-section"><div><div class="eyebrow">LA IDEA DETRAS</div><h2>Entender primero. Usar despues. Recordar porque tiene sentido.</h2></div><div class="quote-panel"><p>El ingles no tiene que sentirse como una pared de reglas. Cuando ves la imagen completa, cada pieza empieza a encontrar su lugar.</p><p><strong>Total Picture Method</strong> conecta gramatica, vocabulario, pronunciacion y comunicacion en una sola experiencia.</p></div></div>
 </section>
 
 <!-- =========================================================
@@ -1556,6 +2461,25 @@ body:has(.hero) .testimonial-window {
 
 <section class="classes landing-section" id="clases-con-fundador">
 <div class="section-inner classes-section">
+<div class="classes-refresh">
+<div class="classes-copy">
+<div class="eyebrow">LIVE CLASSES &amp; FOUNDER GUIDANCE</div>
+<h2>Learn directly with the creator.</h2>
+<p class="section-lead">Real-time feedback, personalized answers, and supportive guidance to make sure you never get stuck.</p>
+<div class="class-details">
+<div class="class-detail"><strong>Live Q&amp;A</strong><span>Ask questions and receive immediate, actionable corrections.</span></div>
+<div class="class-detail"><strong>Practical Focus</strong><span>Practice English concepts you can use right after class.</span></div>
+<div class="class-detail"><strong>Direct Coaching</strong><span>Get personal guidance without feeling lost in a crowd.</span></div>
+</div>
+<a href="/live_classes" class="button button-light">Explore Live Classes</a>
+</div>
+<div class="visual-placeholder classroom-visual" role="img" aria-label="Live class preview with instructor video and a phonetic breakdown on screen">
+<div class="classroom-window" aria-hidden="true">
+<div class="classroom-teacher">Live class · Instructor</div>
+<div class="classroom-notes"><strong>Sound breakdown</strong><span></span><span></span><span></span></div>
+</div>
+</div>
+</div>
 <div class="eyebrow">CLASES EN VIVO</div>
 <h2>Aprende conmigo.</h2>
 <p class="section-lead">Clases con el Founder and Creator para preguntar, practicar y entender lo que antes se sentía difícil.</p>
@@ -1575,26 +2499,50 @@ body:has(.hero) .testimonial-window {
      ========================================================= -->
 
 <footer class="footer">
-<div class="footer-logo-placeholder">Tu logo aqui</div>
+<img class="footer-logo" src="{{ url_for('static', filename='images/logo.webp') }}" alt="Feliponetica: Revolutionary Phonetic Language Learning">
 <strong>Feliponetica Inglés</strong>
-<br><br>
-Aprende inglés. Entiende inglés. Habla inglés.
+<p>Aprende inglés. Entiende inglés. Habla inglés.</p>
+<div class="footer-contact" aria-label="Información de contacto">
+    <span>Felipe Antonio Manley Bernal Martinez</span>
+    <a href="tel:+5252844432275">+52 844 443 2275</a>
+    <a href="mailto:feliponetica@google.com">feliponetica@google.com</a>
+</div>
+<div class="footer-legal">Feliponetica™</div>
 </footer>
 
 
 <script>
 /* =========================================================
-   NAV — HIDDEN IN HERO / FOLLOWS SCROLL
+   NAVIGATION MENU
    ========================================================= */
 
 const nav=document.getElementById("site-nav");
-const hero=document.getElementById("inicio");
+const menuToggle=document.getElementById("menu-toggle");
+const primaryNavigation=document.getElementById("primary-navigation");
 
-function updateNav(){
-    nav.classList.toggle("show",window.scrollY>hero.offsetHeight*.72);
+function setMenuOpen(isOpen){
+    nav.classList.toggle("menu-open",isOpen);
+    menuToggle.setAttribute("aria-expanded",String(isOpen));
+    menuToggle.setAttribute("aria-label",isOpen?"Close navigation menu":"Open navigation menu");
 }
-window.addEventListener("scroll",updateNav,{passive:true});
-updateNav();
+
+menuToggle.addEventListener("click",()=>{
+    setMenuOpen(menuToggle.getAttribute("aria-expanded")!=="true");
+});
+primaryNavigation.addEventListener("click",event=>{
+    if(event.target.closest("a")) setMenuOpen(false);
+});
+document.addEventListener("pointerdown",event=>{
+    if(!menuToggle.contains(event.target)&&!primaryNavigation.contains(event.target)){
+        setMenuOpen(false);
+    }
+});
+document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&nav.classList.contains("menu-open")){
+        setMenuOpen(false);
+        menuToggle.focus();
+    }
+});
 
 /* =========================================================
    TESTIMONIALS
