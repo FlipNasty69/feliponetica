@@ -740,7 +740,7 @@ def is_logged_in():
 
 def require_login():
     if not is_logged_in():
-        return redirect(url_for("login"))
+        return redirect(url_for("login", next=request.full_path))
     return None
 
 

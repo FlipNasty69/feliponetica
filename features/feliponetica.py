@@ -253,7 +253,7 @@ def convert_to_feliponetica_pollito(text):
 
 def _require_login():
     if "username" not in session or "role" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("login", next=request.full_path))
     return None
 
 def _require_admin():

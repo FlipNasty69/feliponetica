@@ -13,6 +13,8 @@
 
 <link rel="stylesheet"
       href="{{ url_for('static', filename='css/styles.css') }}">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/feliponetica_viewer.css') }}">
 
 </head>
 
@@ -81,6 +83,19 @@
 
 <main class="main-container">
 
+<section class="feliponetica-viewer" aria-label="Feliponetica image viewer" tabindex="0">
+    <div class="feliponetica-viewer__stage">
+        <button class="feliponetica-viewer__arrow" type="button" data-viewer-previous aria-label="Previous image">
+            &#10094;
+        </button>
+        <div class="feliponetica-viewer__image" data-viewer-image aria-live="polite"></div>
+        <button class="feliponetica-viewer__arrow" type="button" data-viewer-next aria-label="Next image">
+            &#10095;
+        </button>
+    </div>
+    <nav class="feliponetica-viewer__thumbnails" data-viewer-thumbnails aria-label="Choose an image"></nav>
+    <p class="feliponetica-viewer__status" data-viewer-status role="status" aria-live="polite"></p>
+</section>
 
 <!-- =====================================================
      PAGE HEADER
@@ -290,6 +305,7 @@
 
 </main>
 
+<script src="{{ url_for('static', filename='scripts/feliponetica_viewer.js') }}" defer></script>
 <script src="{{ url_for('static', filename='scripts/feliponetica_engine.js') }}"></script>
 
 <!-- =========================================================
